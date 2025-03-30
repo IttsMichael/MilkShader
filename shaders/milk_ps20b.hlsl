@@ -23,7 +23,9 @@
 
 float4 main( PS_INPUT i ) : COLOR
 {
-    float3 color = tex2D(TexBase, i.uv).rgb;
+    float2 pixelSize = 1.0 / float2(640, 480);
+    float2 pixelUV = floor(i.uv / pixelSize) * pixelSize;
+    float3 color = tex2D(TexBase, pixelUV).rgb;
 
     float brightness = (color.x + color.y + color.z) / 3;
 
