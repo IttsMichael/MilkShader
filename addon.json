@@ -9,7 +9,8 @@
 	"ignore": 
 	[
 		"*.jpg",
-		"+.jpeg",
+		"*.jpeg",
+		"shaders/shaders/*",
 		"*.exe",
 		"*.hlsl",
 		"*.inc",
