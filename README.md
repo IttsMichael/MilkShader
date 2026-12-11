@@ -19,17 +19,24 @@ This is a custom post processing shader for Garry's Mod, that requires the March
 
 Visuals inspired by **Milk inside a bag of milk inside a bag of milk**. Shader code based on https://github.com/LucaSinUnaS/Milk-Filter.
 
-## :inbox_tray: Downloads
-You can find this addon in its [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3452733745) page.
+## :inbox_tray: Install
+1. Download **milkshader.zip** from the [latest release](https://github.com/IttsMichael/MilkShader/releases/latest). It includes the compiled shader, so nothing needs to be built.
+2. If you are subscribed to the [original Workshop item](https://steamcommunity.com/sharedfiles/filedetails/?id=3452733745), unsubscribe from it, so the broken copy doesn't load as well.
+3. Extract the zip into **garrysmod** > **addons** in your Garry's Mod install, so you end up with `addons/milkshader/lua/...`.
+4. In game, turn the shader on with `analogfeelings_milk_enabled 1` in the console, or with **Spawn menu** > **Options** > **Milk Shader** > **Enable Shader**. Use `analogfeelings_milk_enabled 0` to turn it off. The setting is saved between sessions.
+
+Addons installed as a folder work normally but don't appear in the in-game Addons menu, which only lists Workshop addons.
+
+The release also has **milk_shader.gma**, the packed addon, for uploading to the Workshop.
 
 ## :package: Building
 1. Grab a copy of [ShaderCompile](https://github.com/SCell555/ShaderCompile/releases/latest), and place it in the root of the repository.
 2. Open cmd or PowerShell in the repository root and execute `./ShaderCompile.exe /O 3 -ver 20b -shaderpath ./shaders milk_ps20b.hlsl`.
-3. Once done, go to **shaders** > **shaders** > **fxc** and copy **milk_ps20b.vsc**.
+3. Once done, go to **shaders** > **shaders** > **fxc** and copy **milk_ps20b.vcs**.
 4. Paste the file in **shaders** > **fxc**.
-5. Go to where your Garry's Mod install is, then go to **garrysmod** > **addons**, and in a subfolder, place everything from the repository.
+5. Go to where your Garry's Mod install is, then go to **garrysmod** > **addons**, create a subfolder (e.g. **milkshader**), and copy these into it: **lua**, **materials**, and **shaders/fxc/milk_ps20b.vcs** (keeping the same folder structure). The source files (`.hlsl`) and the **shaders/shaders** folder are not needed.
 
-When starting up the game, you should see the filter apply on map load.
+To pack a `.gma` instead, run `gmad.exe create -folder <repository> -out milk_shader.gma` (gmad is in **GarrysMod** > **bin**). `addon.json` already excludes the source files and the **shaders/shaders** folder.
 
 # :balance_scale: License
 Licensed under the MIT License. You can read it [here](LICENSE.txt).
