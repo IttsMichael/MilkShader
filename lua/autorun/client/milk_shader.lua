@@ -25,6 +25,11 @@ hook.Add("Initialize", "analogfeelings_milk_shader", function()
 	local enabledConvar = CreateClientConVar(MilkEnabled, "0", true, false)
 
 	ToggleEnabled(enabledConvar:GetBool())
+
+	-- Apply changes made from the console immediately, not only on next launch.
+	cvars.AddChangeCallback(MilkEnabled, function(_, _, newValue)
+		ToggleEnabled(tobool(newValue))
+	end, "analogfeelings_milk_shader")
 end)
 
 hook.Add("AddToolMenuCategories", "analogfeelings_milk_category", function()
