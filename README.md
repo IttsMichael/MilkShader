@@ -8,6 +8,13 @@
 [![GitHub commit activity](https://img.shields.io/github/commit-activity/w/analogfeelings/milkshader?label=Commit%20Activity&style=flat-square&logo=github)](https://github.com/AnalogFeelings/MilkShader/graphs/commit-activity)
 [![Mastodon Follow](https://img.shields.io/mastodon/follow/109309123442839534?domain=https%3A%2F%2Ftech.lgbt%2F&style=flat-square&logo=mastodon&logoColor=white&label=Follow%20Me!&color=6364ff)](https://tech.lgbt/@analog_feelings)
 
+> [!NOTE]
+> This is an unofficial fork of [AnalogFeelings/MilkShader](https://github.com/AnalogFeelings/MilkShader) (archived), by Analog Feelings, under the MIT License. All credit for the original addon goes to them.
+>
+> Changes in this fork:
+> - **Fixes "Failed to parse addon file":** newer Garry's Mod versions only allow `shaders/fxc/*.vcs`. The published addon also contained the ShaderCompile output folder (`shaders/shaders/fxc/`), which made the whole addon fail to load. `addon.json` now excludes it.
+> - **`analogfeelings_milk_enabled` applies immediately** when changed from the console, instead of only on the next launch.
+
 This is a custom post processing shader for Garry's Mod, that requires the March 2025 update.
 
 Visuals inspired by **Milk inside a bag of milk inside a bag of milk**. Shader code based on https://github.com/LucaSinUnaS/Milk-Filter.
